@@ -1,4 +1,4 @@
-const { overdue, todayLocal } = require('./filters');
+const { overdue, todayLocal, dueOn } = require('./filters');
 const { team } = require('./team');
 // Gom việc quá hạn theo từng người trong nhóm.
 function groupByOwner(tasks, now) {
@@ -47,4 +47,10 @@ function personalReport(tasks, now, name) {
     ...upcoming(tasks, now, 3).filter(t => t.owner === name).map(line),
   ].join('\n');
 }
-module.exports = { weeklyReport, personalReport, overdueByOwner, upcoming, groupByOwner };
+function dueReport(tasks, date) {
+  return [
+    `Việc đến hạn ${dm(date)}:`,
+    ...dueOn(tasks, date).map(line),
+  ].join('\n');
+}
+module.exports = { weeklyReport, personalReport, overdueByOwner, upcoming, groupByOwner, dueReport };
